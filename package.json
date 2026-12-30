@@ -1,0 +1,7 @@
+{
+  "name": "punam-agrawal-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

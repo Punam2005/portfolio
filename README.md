@@ -35,11 +35,20 @@ Visit [http://127.0.0.1:8088](http://127.0.0.1:8088). Append `#quickurl`, `#inte
 - [**JavaScript**](app.js) connects the project tabs to the illustration and URL. With a tab focused, use the left and right arrow keys to switch projects.
 - **Request a quote** reads the selected service’s `data-service` value and prepares an email or WhatsApp draft. The visitor reviews and sends it.
 
-## Deploy
+## Deploy on Render
 
-Publish `index.html`, `styles.css`, `app.js` and the entire `assets/` directory together on a static host. All asset paths are relative, so the site also works under a project subdirectory.
+Create or update a **Static Site** connected to this repository.
 
-For a Git-connected host, select `main`, skip the build command and set the publish directory to the repository root (`.`). The site runs directly from the source files.
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root Directory | Leave blank |
+| Build Command | `npm install && npm run build` |
+| Publish Directory | `dist` |
+
+The [build script](scripts/build.mjs) uses Node.js built-ins to copy `index.html`, `styles.css`, `app.js` and `assets/` into a clean `dist/` folder. Render publishes that folder. There are no npm dependencies.
+
+To check the same output locally, run `npm run build` and then `python3 -m http.server 8088 --bind 127.0.0.1 --directory dist`. Other static hosts can serve the same files directly.
 
 ## Credits
 
