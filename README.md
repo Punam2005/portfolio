@@ -1,14 +1,46 @@
-# Punam Agrawal — Portfolio
+# Punam Agrawal · Full-stack developer
 
-Open index.html in a modern browser. All files are local and the site needs no build step or API keys. To deploy, upload index.html, styles.css, app.js and the assets directory together to the root of a static host.
+I build web apps and APIs for startups and small businesses. My one-page portfolio pairs each case study with a feature you can try in the browser.
 
-## Editing
+[Mobile preview](docs/mobile.png) · [Run locally](#run-locally) · [LinkedIn](https://www.linkedin.com/in/punam-agrawal-257263258/) · [Email me](mailto:agrawalpoonam099@gmail.com)
 
-- index.html contains the visible text, project details, links, contact details and inline SVG illustration. The three quote links each have a data-service value that is used to prepare the enquiry.
-- styles.css includes the palette and spacing at the top, followed by layout, project examples and mobile styles.
-- app.js handles the project switcher, mobile navigation, dashboard preview, sample interactions and contact drafts. It reads the email address and WhatsApp link from index.html.
-- The QR generator runs in the browser. The interview and support examples are illustrative, with no AI service or ticket server attached. Contact links open the visitor’s messaging app. No message is sent automatically.
+![Desktop portfolio showing a developer sitting on an illustrated software stack above the three project tabs](docs/homepage.png)
 
-## Assets
+## Selected work
 
-The character illustration (assets/developer.webp) sits inside the server diagram in index.html. The portrait is from Punam2005/portfolio and the dashboard screenshot is from Punam2005/mern-url-shortner on GitHub. The font licenses and the QR Code Generator license are included inside assets. Retain them with those assets.
+| Project | What I built | What you can try here |
+| --- | --- | --- |
+| [QuickURL](https://github.com/Punam2005/mern-url-shortner) | A link shortener with a dashboard for comparing clicks by country and device. | Turn a URL into a QR code, save it as a PNG, or [see the analytics dashboard](assets/quickurl-dashboard.png). |
+| [Interview AI](https://github.com/Punam2005/AI-resume-builder) | An app that compares a résumé with a job description and identifies skills to practise. | Choose APIs, databases or testing, then reveal a hint for a sample interview question. |
+| **ManageIT** · Team project | I designed the database tables and connected the Angular interface to Spring Boot APIs for tracking equipment and support tickets. | Assign a sample support ticket, resolve it and follow the activity log. |
+
+The QR generator keeps your URL in the browser. The interview questions and support ticket use local examples, so you can explore them without an account or API key.
+
+## Run locally
+
+Open `index.html` in a modern browser, or serve the site locally with Git and Python 3. No package installation or build step is needed.
+
+```sh
+git clone https://github.com/Punam2005/portfolio.git
+cd portfolio
+python3 -m http.server 8088 --bind 127.0.0.1
+```
+
+Visit [http://127.0.0.1:8088](http://127.0.0.1:8088). Append `#quickurl`, `#interview` or `#manageit` to open a case study directly.
+
+## How it works
+
+- [**HTML**](index.html) holds the case studies, services, contact links and inline SVG illustration. The project descriptions stay readable with JavaScript disabled.
+- [**CSS**](styles.css) handles the responsive layout, local fonts and reduced-motion preferences.
+- [**JavaScript**](app.js) connects the project tabs to the illustration and URL. With a tab focused, use the left and right arrow keys to switch projects.
+- **Request a quote** reads the selected service’s `data-service` value and prepares an email or WhatsApp draft. The visitor reviews and sends it.
+
+## Deploy
+
+Publish `index.html`, `styles.css`, `app.js` and the entire `assets/` directory together on a static host. All asset paths are relative, so the site also works under a project subdirectory.
+
+For a Git-connected host, select `main`, skip the build command and set the publish directory to the repository root (`.`). The site runs directly from the source files.
+
+## Credits
+
+The site bundles [Space Grotesk](assets/fonts/SpaceGrotesk-OFL.txt) and [IBM Plex Mono](assets/fonts/IBMPlexMono-OFL.txt) under the SIL Open Font License, and Kazuhiko Arase’s [QR Code Generator](assets/QR-License.txt) under the MIT License.
