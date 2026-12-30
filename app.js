@@ -33,7 +33,7 @@
   });
   mobile.addEventListener('change', () => setNavigation(false));
 
-  // The three links lead directly to their articles when JavaScript is off.
+  // Without JavaScript, each project link goes directly to its case study.
   const tabs = all('.tab');
   const work = $('#work');
   const next = $('#next-project');
@@ -54,7 +54,12 @@
       selectProject(index, true);
     });
     tab.addEventListener('keydown', event => {
-      const keys = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1, ' ': index};
+      const columns = getComputedStyle(tab.parentNode).gridTemplateColumns.split(' ').length;
+      const keys = {
+        ArrowLeft: index - 1, ArrowRight: index + 1,
+        ArrowUp: index - columns, ArrowDown: index + columns,
+        Home: 0, End: tabs.length - 1, ' ': index
+      };
       if (Object.hasOwn(keys, event.key)) {
         event.preventDefault();
         selectProject(keys[event.key],true);
@@ -126,16 +131,47 @@
     noticeTimer = setTimeout(() => notice.textContent = '',3000);
   });
 
-  // Defer the full-size project screenshot until requested.
-  const shot = $('#screenshot');
-  $('#dashboard').addEventListener('click', () => {
-    const picture = $('#shot-image');
-    if (!picture.hasAttribute('src')) picture.src = picture.dataset.src;
-    shot.showModal();
+  // Load full-size screenshots only when a visitor asks to see them.
+  all('button[aria-haspopup="dialog"]').forEach(button => {
+    const shot = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      const picture = $('img', shot);
+      if (!picture.hasAttribute('src')) picture.src = picture.dataset.src;
+      shot.showModal();
+    });
+    shot.addEventListener('click', event => {
+      if (event.target === shot) shot.close();
+    });
   });
-  shot.addEventListener('click', e => {
-    if (e.target === shot) shot.close();
+
+  // RoomSync's sample bills were each shared by four members.
+  const rupees = new Intl.NumberFormat('en-IN', {
+    style: 'currency', currency: 'INR', maximumFractionDigits: 0
   });
+  function splitBills() {
+    const total = all('#bills input:checked').reduce((sum, bill) => sum + Number(bill.value), 0);
+    $('#total').textContent = rupees.format(total);
+    $('#share').textContent = rupees.format(total / 4);
+  }
+  $('#bills').addEventListener('change', splitBills);
+  splitBills();
+
+  // These readings come from the sample fields in KrishiSahyog's dashboard.
+  const fields = all('.fields button');
+  const plots = all('.farm .plot');
+  function showField(field) {
+    fields.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(button === field));
+      plots[index].classList.toggle('active', button === field);
+    });
+    const {crop, status, score, alerts} = field.dataset;
+    $('#crop').textContent = crop;
+    $('#condition').textContent = status;
+    $('#health').textContent = 'Health score ' + score + '%';
+    $('#alerts').textContent = alerts + (alerts === '1' ? ' alert' : ' alerts');
+  }
+  fields.forEach(field => field.addEventListener('click', () => showField(field)));
+  showField($('.fields [aria-pressed="true"]'));
 
   // Local example of QuickURL's QR feature. No request is made to a shortening service.
   const code = $('#qr-code');
